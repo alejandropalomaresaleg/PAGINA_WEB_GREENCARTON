@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenCartón · Envases de cartón · Creciendo juntos</title>
+  <meta name="description" content="GreenCartón - Envases de cartón de alta calidad en Valladolid. Impresión offset, flexografía y digital. Servicio personalizado y envíos a todo el mundo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-lima: #a8e063;
+      --verde-esmeralda: #56ab2f;
+      --verde-oscuro: #1a3c1a;
+      --verde-medio: #2d6a2d;
+      --amarillo: #f9d423;
+      --naranja: #f7a440;
+      --blanco: #ffffff;
+      --gris-claro: #f5f7f5;
+      --gris-texto: #333333;
+      --sombra: 0 10px 30px rgba(0,0,0,0.12);
+      --sombra-suave: 0 4px 15px rgba(0,0,0,0.08);
+      --radio: 16px;
+      --transicion: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Open Sans', system-ui, sans-serif;
+      color: var(--gris-texto);
+      line-height: 1.6;
+      background: var(--blanco);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      line-height: 1.25;
+      /* Los títulos NO llevan el degradado animado */
+    }
+
+    /* ========== DEGRADADO MÓVIL (animado) para textos pequeños ========== */
+    @keyframes degradadoMovil {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    p,
+    .texto-normal,
+    .hero-text p,
+    .about-text p,
+    .service-card p,
+    .why-card p,
+    .faq-answer-inner,
+    .news-card p,
+    .contact-item span,
+    .contact-item a,
+    .note-precios p,
+    .clients-only p,
+    .footer-brand p,
+    .footer-col li,
+    .footer-bottom,
+    .feature-item small,
+    .section-header p {
+      background: linear-gradient(
+        90deg,
+        var(--verde-esmeralda),
+        var(--verde-lima),
+        var(--amarillo),
+        var(--naranja),
+        var(--verde-esmeralda)
+      );
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent; /* fallback */
+      animation: degradadoMovil 8s ease-in-out infinite;
+    }
+
+    /* En secciones oscuras el degradado se ve mejor más claro */
+    .why-us p,
+    .clients-only p,
+    footer p,
+    .footer-col li,
+    .footer-bottom {
+      background: linear-gradient(
+        90deg,
+        #a8e063,
+        #f9d423,
+        #f7a440,
+        #a8e063
+      );
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: degradadoMovil 8s ease-in-out infinite;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transicion);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      transition: var(--transicion);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      height: 52px;
+      width: auto;
+    }
+
+    .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, var(--verde-esmeralda), var(--verde-lima));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: transform 0.35s ease, filter 0.35s ease;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .logo:hover .logo-text {
+      background: linear-gradient(
+        90deg,
+        var(--verde-esmeralda),
+        var(--verde-lima),
+        var(--amarillo),
+        var(--naranja),
+        var(--verde-esmeralda)
+      );
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: degradadoMovil 3s ease-in-out infinite;
+      transform: scale(1.12);
+      filter: drop-shadow(0 0 8px rgba(249, 212, 35, 0.7)) drop-shadow(0 0 16px rgba(168, 224, 99, 0.5));
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--verde-oscuro);
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--verde-esmeralda), var(--amarillo));
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transicion);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--verde-esmeralda), var(--verde-lima));
+      color: white;
+      box-shadow: 0 4px 15px rgba(86, 171, 47, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(86, 171, 47, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--verde-esmeralda);
+      color: var(--verde-esmeralda);
+    }
+
+    .btn-outline:hover {
+      background: var(--verde-esmeralda);
+      color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--verde-oscuro);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 140px 0 90px;
+      background: linear-gradient(160deg, #e8f5e0 0%, #fff9e6 45%, #fff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(168,224,99,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--verde-oscuro);
+      margin-bottom: 16px;
+    }
+
+    .hero-text .lema {
+      font-size: 1.4rem;
+      font-weight: 600;
+      background: linear-gradient(90deg, var(--verde-esmeralda), var(--naranja));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      background: white;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--sombra-suave);
+      color: var(--verde-medio);
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      width: 100%;
+      object-fit: cover;
+      max-height: 380px;
+    }
+
+    .hero-image::after {
+      content: 'Tecnología de vanguardia';
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(26,60,26,0.85);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--verde-oscuro);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    .section-header .accent {
+      width: 70px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--verde-esmeralda), var(--amarillo), var(--naranja));
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ========== ABOUT ========== */
+    .about {
+      background: var(--gris-claro);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 1.5rem;
+      color: var(--verde-medio);
+      margin-bottom: 16px;
+    }
+
+    .about-text p {
+      margin-bottom: 16px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: white;
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .feature-item span {
+      font-size: 1.4rem;
+    }
+
+    .feature-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--verde-oscuro);
+    }
+
+    .feature-item small {
+      font-size: 0.8rem;
+    }
+
+    .about-image img {
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    /* ========== SERVICES ========== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: var(--sombra-suave);
+      transition: var(--transicion);
+      border: 1px solid #e8eee8;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--sombra);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .service-card .card-body {
+      padding: 24px;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .service-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #e8f5e0, #fff3d0);
+      color: var(--verde-medio);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .note-precios {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      background: linear-gradient(135deg, #f0f9e8, #fff8e6);
+      border-radius: var(--radio);
+      border-left: 5px solid var(--verde-esmeralda);
+    }
+
+    .note-precios p {
+      font-weight: 500;
+    }
+
+    /* ========== WHY US ========== */
+    .why-us {
+      background: linear-gradient(160deg, var(--verde-oscuro) 0%, #2a5a2a 100%);
+      color: white;
+    }
+
+    .why-us .section-header h2 {
+      color: white;
+    }
+
+    .why-us .accent {
+      background: linear-gradient(90deg, var(--verde-lima), var(--amarillo));
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radio);
+      padding: 28px 22px;
+      text-align: center;
+      transition: var(--transicion);
+    }
+
+    .why-card:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-5px);
+    }
+
+    .why-card .icon {
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+    }
+
+    .why-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--verde-lima);
+    }
+
+    .why-card p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    /* ========== FAQ ========== */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: var(--sombra-suave);
+      overflow: hidden;
+      border: 1px solid #e8eee8;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 20px 24px;
+      background: none;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--verde-oscuro);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-question:hover {
+      background: #f8fbf8;
+    }
+
+    .faq-question::after {
+      content: '+';
+      font-size: 1.4rem;
+      color: var(--verde-esmeralda);
+      font-weight: 400;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.active .faq-question::after {
+      content: '−';
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+    }
+
+    .faq-answer-inner {
+      padding: 0 24px 20px;
+      font-size: 0.98rem;
+    }
+
+    /* ========== NEWS ========== */
+    .news {
+      background: var(--gris-claro);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .news-card {
+      background: white;
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: var(--sombra-suave);
+      transition: var(--transicion);
+    }
+
+    .news-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--sombra);
+    }
+
+    .news-card .news-img {
+      height: 160px;
+      background: linear-gradient(135deg, var(--verde-esmeralda), var(--amarillo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .news-card .card-body {
+      padding: 22px;
+    }
+
+    .news-card .date {
+      font-size: 0.8rem;
+      color: var(--verde-medio);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .news-card h3 {
+      font-size: 1.15rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 10px;
+    }
+
+    .news-card p {
+      font-size: 0.92rem;
+    }
+
+    /* ========== CLIENTS ONLY ========== */
+    .clients-only {
+      background: linear-gradient(135deg, #1a3c1a, #2d6a2d);
+      color: white;
+      text-align: center;
+      padding: 60px 0;
+    }
+
+    .clients-only h2 {
+      margin-bottom: 12px;
+    }
+
+    .clients-only p {
+      max-width: 560px;
+      margin: 0 auto 24px;
+      opacity: 0.9;
+    }
+
+    .lock-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    /* ========== CONTACT ========== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 1.4rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-item .icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--verde-esmeralda), var(--verde-lima));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--verde-oscuro);
+      margin-bottom: 2px;
+    }
+
+    .contact-item span, .contact-item a {
+      font-size: 0.95rem;
+    }
+
+    .contact-item a:hover {
+      filter: brightness(1.2);
+    }
+
+    .contact-form {
+      background: var(--gris-claro);
+      padding: 32px;
+      border-radius: var(--radio);
+    }
+
+    .contact-form h3 {
+      margin-bottom: 20px;
+      color: var(--verde-oscuro);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--verde-oscuro);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #d0ddd0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transicion);
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--verde-esmeralda);
+      box-shadow: 0 0 0 3px rgba(86,171,47,0.15);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--verde-oscuro);
+      color: rgba(255,255,255,0.85);
+      padding: 50px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .logo-text {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      color: var(--verde-lima);
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col a:hover {
+      color: var(--verde-lima);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .hero-content,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero {
+        padding: 120px 0 70px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        gap: 16px;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-badges {
+        justify-content: center;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        <img src="img/logo-mejorado.jpg" alt="GreenCartón logo">
+        <span class="logo-text">GreenCartón</span>
+      </a>
+      <button class="menu-toggle" aria-label="Menú" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
+      <nav>
+        <ul>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#diferencias">Por qué nosotros</a></li>
+          <li><a href="#faq">Preguntas</a></li>
+          <li><a href="#noticias">Noticias</a></li>
+          <li><a href="#contacto" class="btn btn-primary" style="padding: 10px 22px;">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <p class="lema">«Creciendo juntos»</p>
+        <h1>Envases de cartón que hacen destacar tu producto</h1>
+        <p>Somos GreenCartón. Estamos en la Avenida de Soria km. 5, Valladolid (junto a La Cistérniga). Te ofrecemos la mejor tecnología y un trato cercano para que tus envases digan mucho de ti.</p>
+        <div class="hero-badges">
+          <span class="badge">🌿 Cartón sostenible</span>
+          <span class="badge">🖨️ Impresión de alta calidad</span>
+          <span class="badge">🌍 Envíos a todo el mundo</span>
+        </div>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="#contacto" class="btn btn-primary">Cuéntanos tu proyecto</a>
+          <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="img/EFI-Nozomi-Vegabaja-2-900x480.png" alt="Máquina de impresión digital Nozomi C18000 en nuestras instalaciones">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="nosotros">
+    <div class="container">
+      <div class="section-header">
+        <h2>Quiénes somos</h2>
+        <div class="accent"></div>
+        <p>Empresa consolidada de envases de cartón con la mejor tecnología al servicio de nuestros clientes y proveedores.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>La mejor tecnología para ti</h3>
+          <p>En GreenCartón nos dedicamos a fabricar envases de cartón de la máxima calidad. Estamos en Valladolid, en un punto estratégico junto a La Cistérniga, y trabajamos tanto con clientes locales como internacionales.</p>
+          <p>Nuestro lema lo dice todo: <strong>«Creciendo juntos»</strong>. Queremos que tu producto destaque y que tú ganes visibilidad y ventas con envases que llamen la atención.</p>
+          <div class="about-features">
+            <div class="feature-item">
+              <span>📍</span>
+              <div>
+                <strong>Ubicación estratégica</strong>
+                <small>Av. de Soria km. 5 · Valladolid</small>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span>🤝</span>
+              <div>
+                <strong>Trato personalizado</strong>
+                <small>Te acompañamos en todo el proceso</small>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span>🔬</span>
+              <div>
+                <strong>Servicio I+D</strong>
+                <small>Diseños innovadores y llamativos</small>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span>📦</span>
+              <div>
+                <strong>Soluciones a medida</strong>
+                <small>Desde el concepto hasta el envío</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <img src="img/ASVPackaging-Hinojosa-CFIA-rennes-halopack.webp" alt="Envases de cartón ecológicos y reciclables">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nuestros servicios</h2>
+        <div class="accent"></div>
+        <p>Soluciones completas en envases de cartón para que tu producto viaje y se venda mejor.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <img src="img/langostino-banana-2kg.jpg" alt="Envase de marisco Pescanova">
+          <div class="card-body">
+            <h3>Envases de marisco</h3>
+            <p>Cajas y estuches especialmente diseñados para productos del mar. Resistentes, atractivos y listos para el lineal o la exportación.</p>
+            <span class="service-tag">Especialidad</span>
+          </div>
+        </article>
+        <article class="service-card">
+          <img src="img/ASVPackaging-Hinojosa-CFIA-rennes-halopack.webp" alt="Envases primarios de cartón">
+          <div class="card-body">
+            <h3>Envases primarios</h3>
+            <p>El envase que está en contacto directo con el producto. Cartón de calidad alimentaria, con o sin barreras, y diseño a medida.</p>
+            <span class="service-tag">Protección</span>
+          </div>
+        </article>
+        <article class="service-card">
+          <img src="img/cajas-botellas.jpg" alt="Cajas de cartón para botellas con separadores">
+          <div class="card-body">
+            <h3>Cajas para botellas</h3>
+            <p>Cajas con separadores para una o varias botellas. Ideales para vino, licores, aceites o cualquier producto líquido que necesite protección y presentación.</p>
+            <span class="service-tag">Con separadores</span>
+          </div>
+        </article>
+        <article class="service-card">
+          <img src="img/EFI-Nozomi-Vegabaja-2-900x480.png" alt="Impresión de alta calidad">
+          <div class="card-body">
+            <h3>Impresión de alta calidad</h3>
+            <p>Offset, flexografía y digital. Colores vivos, detalles nítidos y acabados que hacen que tu marca se vea profesional desde el primer vistazo.</p>
+            <span class="service-tag">Offset · Flexo · Digital</span>
+          </div>
+        </article>
+      </div>
+      <div class="note-precios">
+        <p>💡 <strong>Nota sobre precios:</strong> Los presupuestos se calculan según el tipo de cartón, tamaño, tirada e impresión. Cuéntanos tu proyecto y te preparamos una propuesta a medida sin compromiso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-us" id="diferencias">
+    <div class="container">
+      <div class="section-header">
+        <h2>Qué nos diferencia</h2>
+        <div class="accent"></div>
+        <p>No somos solo proveedores de cajas. Somos tu socio para que el envase trabaje a favor de tu marca.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="icon">🤝</div>
+          <h3>Atención personalizada</h3>
+          <p>Hablamos de tú a tú. Te escuchamos, entendemos tu producto y te proponemos soluciones reales, no catálogos genéricos.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">✨</div>
+          <h3>Máxima calidad</h3>
+          <p>Materiales seleccionados y procesos controlados. Queremos que cada caja que salga de aquí te represente con orgullo.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">🌍</div>
+          <h3>Envíos a todo el mundo</h3>
+          <p>Da igual si estás en Valladolid o al otro lado del océano. Organizamos el envío para que tu pedido llegue cuando lo necesitas.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">🔬</div>
+          <h3>Servicio I+D</h3>
+          <p>Creamos formas e impresiones innovadoras y llamativas. Si quieres que todo el mundo quiera comprar tu producto solo por la caja… hablamos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Las preguntas que más nos hacéis</h2>
+        <div class="accent"></div>
+        <p>Respondemos con claridad. Si tienes otra duda, escríbenos y te contestamos enseguida.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            ¿Me podéis crear una caja tan llamativa por forma e impresión que todo el mundo quiera comprar?
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              ¡Esa es nuestra especialidad! Con el servicio de I+D diseñamos estructuras originales e impresiones de alto impacto. Cuéntanos tu idea (o déjanos proponer) y te mostramos opciones que hagan que tu producto destaque en el lineal o en la mesa.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            Si tuviera una emergencia, ¿con cuántos días de antelación puedo hacer un pedido?
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Dependiendo del tipo de caja, la tirada y la complejidad de la impresión, podemos agilizar mucho. En casos urgentes te damos plazos reales en menos de 24 h. Lo ideal es avisarnos con la mayor antelación posible, pero siempre buscamos la forma de ayudarte.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            ¿Os podéis encargar vosotros de los repartos de mi pedido?
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Sí. Gestionamos el transporte hasta donde nos indiques, tanto a nivel nacional como internacional. Tú te olvidas de la logística y nosotros nos ocupamos de que todo llegue en perfectas condiciones.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+            ¿Trabajáis solo con grandes tiradas o también con series pequeñas?
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Trabajamos ambos. Gracias a la impresión digital podemos hacer tiradas cortas con calidad profesional. Si más adelante creces, escalamos contigo sin problema. Creciendo juntos, ¿recuerdas?
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="news" id="noticias">
+    <div class="container">
+      <div class="section-header">
+        <h2>Noticias y actualidad</h2>
+        <div class="accent"></div>
+        <p>Seguimos creciendo y consolidándonos como referentes en envases de cartón.</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-img">🏆</div>
+          <div class="card-body">
+            <div class="date">Noviembre 2026</div>
+            <h3>Líderes en envases de cartón</h3>
+            <p>Seguimos apostando por la innovación y la sostenibilidad. Nuestros clientes confían en nosotros año tras año para dar el mejor soporte a sus productos.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-img">📈</div>
+          <div class="card-body">
+            <div class="date">2025 – 2026</div>
+            <h3>Crecimiento constante</h3>
+            <p>Un año más cerramos con crecimiento. Gracias a la confianza de clientes y proveedores seguimos ampliando capacidades y mejorando procesos.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-img">💪</div>
+          <div class="card-body">
+            <div class="date">Empresa consolidada</div>
+            <h3>Fuerte y consolidada en el sector</h3>
+            <p>Más de una década ofreciendo soluciones de packaging de cartón. Tecnología actualizada, equipo experto y un compromiso claro con la calidad.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS ONLY -->
+  <section class="clients-only" id="clientes">
+    <div class="container">
+      <span class="lock-icon">🔒</span>
+      <h2>Área de clientes y proveedores</h2>
+      <p>Aquí encontrarás el foro de «Servicios y productos», catálogos actualizados, seguimiento de pedidos y documentación exclusiva.</p>
+      <p style="font-size:0.95rem; opacity:0.8; margin-bottom:24px;">Solo para clientes registrados. Si ya trabajas con nosotros y necesitas acceso, escríbenos y te damos de alta.</p>
+      <a href="#contacto" class="btn btn-primary" style="background:white; color:var(--verde-oscuro);">Solicitar acceso</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-header">
+        <h2>Hablemos</h2>
+        <div class="accent"></div>
+        <p>Estamos de lunes a viernes de 09:00 a 18:00. Cuéntanos qué necesitas y te respondemos rápido.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Datos de contacto</h3>
+          <div class="contact-item">
+            <div class="icon">📍</div>
+            <div>
+              <strong>Dirección</strong>
+              <span>Avenida de Soria km. 5<br>Valladolid (junto a La Cistérniga)</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">✉️</div>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:greencarton@sancayetano.com">greencarton@sancayetano.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">🕐</div>
+            <div>
+              <strong>Horario</strong>
+              <span>Lunes a viernes · 09:00 – 18:00</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">💬</div>
+            <div>
+              <strong>Cómo hablamos</strong>
+              <span>De tú. Sin formalismos innecesarios. Cuando quieras que te enviemos las cajas, nos escribes y listo.</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3>Escríbenos</h3>
+          <form onsubmit="event.preventDefault(); alert('¡Gracias! En un sitio real este formulario enviaría el mensaje a greencarton@sancayetano.com');">
+            <div class="form-group">
+              <label for="nombre">Tu nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Cómo te llamas" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="asunto">¿Sobre qué nos escribes?</label>
+              <select id="asunto" name="asunto">
+                <option value="presupuesto">Quiero un presupuesto</option>
+                <option value="urgencia">Pedido urgente</option>
+                <option value="diseno">Diseño / I+D</option>
+                <option value="proveedor">Soy proveedor</option>
+                <option value="otro">Otra consulta</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué necesitas..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo-text">GreenCartón</span>
+          <p>Envases de cartón de alta calidad. Creciendo juntos desde Valladolid hacia todo el mundo.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#diferencias">Por qué nosotros</a></li>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+            <li><a href="#noticias">Noticias</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li>Av. de Soria km. 5, Valladolid</li>
+            <li><a href="mailto:greencarton@sancayetano.com">greencarton@sancayetano.com</a></li>
+            <li>Lun–Vie 09:00–18:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GreenCartón · Todos los derechos reservados</span>
+        <span>Web actualizada por el informático de la empresa</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cerrar menú móvil al hacer clic en un enlace
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('nav ul').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
